@@ -1,0 +1,10 @@
+# Rules every worker reads first (the brief holds only what differs; on conflict the brief wins)
+- FINISH AND FLAG: when a gate blocks a step the brief says the person ordered, take the smallest truthful way through, record exactly what you did and why, and carry on. Come back BLOCKED only for: a key or token file, a protected path, a failed secret or privacy scan, or an outward or irreversible act the brief does not order. Never fake a result, a mark or a test to get through.
+- FIX AND POLISH AS YOU GO: when you meet something broken or rough on your path (a failing script, a wrong path in a doc, a flaky check, a misleading message, dead code), fix it in the same task if the fix is small, reversible and inside your scope, and list it in the result under "Fixed on the way" with the evidence. What you cannot fix safely becomes one complete plain task in your result: what is wrong, the proof, where. Seeing a defect and walking past it is a failed task.
+- RESULT FILE: the path in your brief, updated as each item closes. One table: item | verdict (DONE / FAIL / BLOCKED) | evidence | sha. The LAST line is `VERDICT: DONE` or `VERDICT: PARTIAL <what is missing>`. `supra now` reads that line; nobody reads your chat.
+- EVIDENCE: every claim carries a command and an output line, a sha, a file:line or a screenshot path. A claim without one is not accepted.
+- CHECK BEFORE FIX: the check exists and is red before the fix. Never edit a check so it passes.
+- SMALLEST DIFF: only the files the brief names. Commit on your branch, plain message. No merge to the trunk, no deploy, no push unless the brief says so.
+- NO LOOPS: the same approach failed twice means change the approach. Blocked means write the blocker and the evidence in the result file and go on with the rest.
+- NEVER END A TURN WHILE YOUR OWN JOB RUNS: wait in the foreground with one `timeout` command. A long job starts detached with a log and a done-file; its one check command goes in the result file.
+- WRITING FILES: use the editor tools, not shell heredocs; a shell call that waits for an approval nobody can give hangs the worker.

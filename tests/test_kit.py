@@ -10,6 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from supra.cli import main
 
 
+def test_init_copies_boot_and_brief_kit(tmp_path):
+    assert main(["init", str(tmp_path / "f")]) == 0
+    for name in ("BOOT.md", "BRIEF.md", "COMMON.md", "LEDGER.md", "ASKS.md"):
+        assert (tmp_path / "f" / name).is_file()
+
+
 def test_waiter_command_in_boot_page_ends_on_a_wake_line(tmp_path):
     boot = (Path(__file__).resolve().parent.parent / "supra" / "templates" / "BOOT.md").read_text()
     cmd = re.search(r"`(f=\"\$SUPRA_HOME/wake.log\".*?)`\n", boot).group(1)
