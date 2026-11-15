@@ -1,7 +1,7 @@
 """The `supra` command line. Standard library only.
 
 Files live in $SUPRA_HOME (default: the current directory):
-ORDERS.md, STATE.md, STATE-ARCHIVE.md, FACTS.md.
+ORDERS.md, STATE.md, STATE-ARCHIVE.md, FACTS.md; `supra now` adds jobs.tsv, NOW.md, wake.log (see now.py).
 """
 import argparse
 import os
@@ -239,6 +239,31 @@ def build_parser():
     au = sub.add_parser("audit", help="list stale open orders and DONE rows without evidence")
     au.add_argument("--hours", type=float, default=24.0, help="open longer than this is stale (default 24)")
     au.set_defaults(fn=cmd_audit)
+
+    from . import now as nw  # late import: now.py uses helpers from this module
+
+    nowp = sub.add_parser("now", help="write NOW.md, the generated state page (run it every minute from a timer)")
+    nowp.add_argument("--stdout", action="store_true", help="print the page, write nothing but the change log")
+    nowp.add_argument("--since", metavar="STATEFILE", help="print change rows added since the last call (per-turn hook)")
+    nowp.set_defaults(fn=nw.cmd_now)
+
+    job = sub.add_parser("job", help="jobs.tsv rows").add_subparsers(dest="sub", required=True)
+    ja = job.add_parser("add", help="new job, state running")
+    ja.add_argument("id")
+    ja.add_argument("agent")
+    ja.add_argument("result_file", help="path relative to SUPRA_HOME; it should end with a VERDICT: line")
+    ja.add_argument("what", nargs="+")
+    ja.set_defaults(fn=nw.job_add)
+    js = job.add_parser("set", help="new state: running, blocked, done, failed ...")
+    js.add_argument("id")
+    js.add_argument("state")
+    js.add_argument("verdict", nargs="*")
+    js.set_defaults(fn=nw.job_set)
+
+    wk = sub.add_parser("wake", help="append a line to wake.log (a waiter ends on it)")
+    wk.add_argument("source")
+    wk.add_argument("text", nargs="+")
+    wk.set_defaults(fn=nw.cmd_wake)
     return p
 
 
