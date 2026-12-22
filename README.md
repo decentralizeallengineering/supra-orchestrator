@@ -1,12 +1,12 @@
-![supra-orchestrator](docs/banner.webp)
+![supra-orchestrator](docs/banner.gif)
 
 # supra-orchestrator
 
-**Run many Claude Code sessions from one seat.** Your exact words in one ledger, a state for every ask, and nothing counts as done without evidence.
+A command line tool and templates for running several Claude Code sessions: orders, state, facts and evidence in plain files.
 
-[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/supra-orchestrator/tests.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/supra-orchestrator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/supra-orchestrator?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/supra-orchestrator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/supra-orchestrator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+The number in the picture: `opsledger score` on a demo order: five asks, two done with evidence, one built, one partial, one open.
 
-![A ledger of five asks with state and evidence for each: 60 percent in hand](docs/result.png)
+Python 3.9+. Apache-2.0.
 
 ## How it works
 
