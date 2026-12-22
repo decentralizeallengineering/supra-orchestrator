@@ -53,6 +53,16 @@ Three small tools for the session unit above, all configured by environment vari
 
 Install the units: copy the scripts to `~/.local/share/diplomat/`, the `.service` and `.timer` files to `~/.config/systemd/user/`, edit the `Environment=` lines, then `systemctl --user enable --now session-keepalive.timer session-backstop.timer`.
 
+## Restart the machine without losing the sessions
+
+`restart/planned-restart.sh` restarts the machine, or with a number of seconds powers it off fully and sets the clock to switch it on again. `restart/sessions-resume.sh`, run at boot by `sessions-resume.service`, starts each listed session in tmux, answers the start-up questions nobody is there to answer, and logs which ones came up.
+
+    mkdir -p ~/.local/state/diplomat/resume
+    printf 'main\t%s\tclaude --continue\n' "$HOME/project" > ~/.local/state/diplomat/resume/list.tsv
+    systemd-run --user bash ~/.local/share/diplomat/planned-restart.sh 240    # off, and on again after 4 minutes
+
+The list is used once, so an unplanned reboot starts nothing. If the wake alarm cannot be set, the machine stays on. A session that does not come up leaves its last screen lines in the log. Needs tmux, `sudo -n` for `systemctl` and `rtcwake`, and `loginctl enable-linger`. The script answers yes to "trust this folder": list only folders you trust. Config: `RESUME_DIR`, `RESUME_PARK`, `RESUME_READY`, `RESUME_WAIT`, `RESUME_NET`.
+
 ## Mesh notes
 
 Run one session per node and give each its own alarm log. Cross-node access uses per-node ssh with each machine's own key and `known_hosts`; there are no shared secrets, shared tokens or shared accounts. A session reports to the operator and acts only on its own node. Changes to sshd or other node-level services stay with the operator.

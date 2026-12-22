@@ -1,0 +1,12 @@
+[Unit]
+Description=Bring back agent sessions after a planned restart
+ConditionPathExists=%h/.local/state/diplomat/resume/list.tsv
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+KillMode=process
+ExecStart=/bin/bash %h/.local/share/diplomat/sessions-resume.sh
+
+[Install]
+WantedBy=default.target
