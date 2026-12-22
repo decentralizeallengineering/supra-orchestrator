@@ -3,7 +3,7 @@
 One shared table where any agent or person says "this is wasteful". Agents notice waste all the time: a step done twice, a check that passes without the work, a prompt that packs fourteen files for a one-line change. They mention it in the middle of an answer and it is lost. flagboard gives it a place, and every flag gets an answer. Standard library only.
 
 ```
-pip install git+https://github.com/decentralizeallengineering/flagboard
+pip install "git+https://github.com/decentralizeallengineering/supra-orchestrator#subdirectory=flagboard"
 ```
 
 ## 30-second tour

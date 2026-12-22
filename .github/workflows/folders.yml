@@ -1,0 +1,30 @@
+name: folders
+on: [push, pull_request]
+jobs:
+  test:
+    name: ${{ matrix.dir }} (${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dir: opsledger, os: ubuntu-latest, python: "3.10", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: opsledger, os: ubuntu-latest, python: "3.12", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: oldest-asks, os: ubuntu-latest, python: "3.10", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: oldest-asks, os: ubuntu-latest, python: "3.12", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: billet, os: ubuntu-latest, python: "3.10", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: billet, os: ubuntu-latest, python: "3.12", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: diplomat, os: ubuntu-latest, python: "3.10", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: diplomat, os: ubuntu-latest, python: "3.12", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: flagboard, os: ubuntu-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q"}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: ${{ matrix.install }}
+      - run: ${{ matrix.test }}

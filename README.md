@@ -6,15 +6,27 @@ Templates and a small standard-library CLI for running a fleet of Claude Code se
 
 Why: long-running fleets drift. Orders get paraphrased, workers report "done" for things the person cannot see working, and peers cite the person's wishes without proof. This keeps one ledger of the person's exact words, one short state file, and one append-only facts file.
 
-Also in this repository:
+Also:
 
 - [`docs/operating-model.md`](docs/operating-model.md): the full operating model. An orchestrator, one manager per product, one-hour workers. Done means the person's path; runs return PASS, FAIL or INFRA; a red main is reverted first; every blocking mechanism has an incident and a 30-day expiry; budgets are ceilings.
-- [`usage-kit/`](usage-kit/README.md): an installable set of Claude Code hooks and tools for one person on a plan. It shows the 5h and 7d meters, logs resets and spend per project, and nudges the model when a meter runs high. It also guards against wildcard deletes, kills by process name and endless waits. `usage-kit/install.sh` merges into `~/.claude/settings.json` without removing anything; `uninstall.sh` takes it out again.
+- [`usage-kit`](https://github.com/decentralizeallengineering/fleetwarden/tree/main/usage-kit) (in fleetwarden): an installable set of Claude Code hooks and tools for one person on a plan. It shows the 5h and 7d meters, logs resets and spend per project, and nudges the model when a meter runs high. It also guards against wildcard deletes, kills by process name and endless waits. Its `install.sh` merges into `~/.claude/settings.json` without removing anything; `uninstall.sh` takes it out again.
 
 - `supra now`, `supra job`, `supra wake`: a generated state page (`NOW.md`) with open jobs and the last `VERDICT:` line of each result file, the changes since the last turn, and a wake log that ends a background waiter. See [`supra/now.py`](supra/now.py) and `supra/templates/BOOT.md`.
 - [`hooks/boot_hook.py`](hooks/boot_hook.py): a SessionStart hook that starts a launcher-made session without any typed message; the session rebuilds itself from `BOOT.md`.
 - Brief kit in `supra init`: `BRIEF.md`, `COMMON.md` (finish and flag; fix and polish as you go; result file with a VERDICT line), `LEDGER.md`, `ASKS.md` as empty templates.
 - [`docs/method.md`](docs/method.md), [`docs/adaptive-loop.md`](docs/adaptive-loop.md), [`docs/review-to-red-tests.md`](docs/review-to-red-tests.md): the method pages and two how-tos.
+
+## Tools for the same job
+
+Each folder is a separate tool with its own README and tests.
+
+| folder | what it does |
+|---|---|
+| [`diplomat`](diplomat) | One idle session per machine: alarms, load relief, keeps sessions alive and brings them back after a planned restart. |
+| [`billet`](billet) | Hand a long session over to a fresh successor with a checked brief. |
+| [`opsledger`](opsledger) | Split a big order into separate asks, with evidence for each and a percent complete. |
+| [`oldest-asks`](oldest-asks) | Find what you asked your agents for that was never delivered, oldest first. |
+| [`flagboard`](flagboard) | One table where any agent says "this is wasteful"; every flag gets an answer. |
 
 ## Install
 

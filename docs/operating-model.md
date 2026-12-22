@@ -68,7 +68,7 @@ Run a preflight before starting the product (the test machine has an address, th
 - Budgets are ceilings, never targets. Unspent budget is good. Under the ceiling with no unmet goal means idle.
 - Set per-session budgets from the last 7 days. Going over budget with no change in the path result ends the session.
 - Cut cost by loading less and moving turns into small contexts, not by shrinking context windows or compacting early.
-- Cheap defaults: small agent types for subagents, compact command output, slow self-wakeups (at least 15 minutes), routine work in scripts. The `usage-kit/` folder in this repository has hooks for each of these.
+- Cheap defaults: small agent types for subagents, compact command output, slow self-wakeups (at least 15 minutes), routine work in scripts. [`usage-kit`](https://github.com/decentralizeallengineering/fleetwarden/tree/main/usage-kit) in fleetwarden has hooks for each of these.
 
 ## 9. Uncertainty and escalation
 

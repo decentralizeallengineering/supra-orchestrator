@@ -1,7 +1,5 @@
 # billet
 
-[![tests](https://github.com/decentralizeallengineering/billet/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/billet/actions/workflows/tests.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-
 Billet turnover for long-running Claude Code sessions. A degraded session hands its role to a fresh successor, the way a military billet changes hands. Python standard library only, no network, no model.
 
 ## The practice
