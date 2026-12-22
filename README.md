@@ -1,10 +1,12 @@
-![A ledger of five asks with state and evidence for each: 60 percent in hand](docs/result.png)
+![supra-orchestrator](docs/banner.webp)
 
 # supra-orchestrator
 
 **Run many Claude Code sessions from one seat.** Your exact words in one ledger, a state for every ask, and nothing counts as done without evidence.
 
-[![tests](https://github.com/decentralizeallengineering/supra-orchestrator/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/supra-orchestrator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/supra-orchestrator?color=1C2A4C)](https://github.com/decentralizeallengineering/supra-orchestrator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/supra-orchestrator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
+[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/supra-orchestrator/tests.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/supra-orchestrator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/supra-orchestrator?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/supra-orchestrator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/supra-orchestrator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+
+![A ledger of five asks with state and evidence for each: 60 percent in hand](docs/result.png)
 
 ## How it works
 
