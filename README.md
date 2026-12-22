@@ -1,10 +1,14 @@
+![A ledger of five asks with state and evidence for each: 60 percent in hand](docs/result.png)
+
 # supra-orchestrator
 
-[![tests](https://github.com/decentralizeallengineering/supra-orchestrator/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/supra-orchestrator/actions/workflows/tests.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+**Run many Claude Code sessions from one seat.** Your exact words in one ledger, a state for every ask, and nothing counts as done without evidence.
 
-Templates and a small standard-library CLI for running a fleet of Claude Code sessions with a clear chain of command: the person (principal), a proxy session that acts for them, a governor session that splits the work, and worker sessions that do it.
+[![tests](https://github.com/decentralizeallengineering/supra-orchestrator/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/supra-orchestrator/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/supra-orchestrator?color=1C2A4C)](https://github.com/decentralizeallengineering/supra-orchestrator/releases) [![python](https://img.shields.io/badge/python-3.9%2B-1C2A4C)](https://github.com/decentralizeallengineering/supra-orchestrator#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-1C2A4C)](LICENSE)
 
-Why: long-running fleets drift. Orders get paraphrased, workers report "done" for things the person cannot see working, and peers cite the person's wishes without proof. This keeps one ledger of the person's exact words, one short state file, and one append-only facts file.
+## How it works
+
+Long-running fleets drift. Orders get paraphrased, workers report "done" for things the person cannot see working, and peers cite the person's wishes without proof. This keeps one ledger of the person's exact words, one short state file, and one append-only facts file.
 
 Also:
 
@@ -16,21 +20,9 @@ Also:
 - Brief kit in `supra init`: `BRIEF.md`, `COMMON.md` (finish and flag; fix and polish as you go; result file with a VERDICT line), `LEDGER.md`, `ASKS.md` as empty templates.
 - [`docs/method.md`](docs/method.md), [`docs/adaptive-loop.md`](docs/adaptive-loop.md), [`docs/review-to-red-tests.md`](docs/review-to-red-tests.md): the method pages and two how-tos.
 
-## Tools for the same job
-
-Each folder is a separate tool with its own README and tests.
-
-| folder | what it does |
-|---|---|
-| [`diplomat`](diplomat) | One idle session per machine: alarms, load relief, keeps sessions alive and brings them back after a planned restart. |
-| [`billet`](billet) | Hand a long session over to a fresh successor with a checked brief. |
-| [`opsledger`](opsledger) | Split a big order into separate asks, with evidence for each and a percent complete. |
-| [`oldest-asks`](oldest-asks) | Find what you asked your agents for that was never delivered, oldest first. |
-| [`flagboard`](flagboard) | One table where any agent says "this is wasteful"; every flag gets an answer. |
-
 ## Install
 
-    pip install .          # or run `python -m supra` from a checkout
+    pip install git+https://github.com/decentralizeallengineering/supra-orchestrator          # or run `python -m supra` from a checkout
 
 Python 3.9 or newer, no dependencies.
 
@@ -65,6 +57,18 @@ All files live in `$SUPRA_HOME` (default: the current directory). `$SUPRA_STATE_
     supra audit
     supra job add j1 worker-a results/j1.md build the installer
     supra now --stdout      # state page: open jobs, last VERDICT line, changes
+
+## Tools for the same job
+
+Each folder is a separate tool with its own README and tests.
+
+| folder | what it does |
+|---|---|
+| [`diplomat`](diplomat) | One idle session per machine: alarms, load relief, keeps sessions alive and brings them back after a planned restart. |
+| [`billet`](billet) | Hand a long session over to a fresh successor with a checked brief. |
+| [`opsledger`](opsledger) | Split a big order into separate asks, with evidence for each and a percent complete. |
+| [`oldest-asks`](oldest-asks) | Find what you asked your agents for that was never delivered, oldest first. |
+| [`flagboard`](flagboard) | One table where any agent says "this is wasteful"; every flag gets an answer. |
 
 ## Tests
 
