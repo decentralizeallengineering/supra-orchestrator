@@ -10,7 +10,7 @@ The fleet is never larger than 5 workers. The cap is enforced in code (`MAX_WORK
 
 ## Install
 
-    git clone <this repo> && cd supra-orchestrator/oldest-asks && chmod +x oldest-asks && ln -s "$PWD/oldest-asks" ~/.local/bin/oldest-asks
+    git clone https://github.com/decentralizeallengineering/supra-orchestrator && cd supra-orchestrator/oldest-asks && chmod +x oldest-asks && ln -s "$PWD/oldest-asks" ~/.local/bin/oldest-asks
 
 The `claude` command must be on your `PATH` and logged in for `check`.
 
