@@ -62,6 +62,12 @@ Each folder is a separate tool with its own README and tests.
 
 The method behind it: [operating model](docs/operating-model.md), [short form](docs/method.md), [task loop](docs/adaptive-loop.md), [review findings to red tests](docs/review-to-red-tests.md).
 
+## Remove
+
+    pip uninstall supra-orchestrator      # or: pipx uninstall supra-orchestrator
+
+Your files in `$SUPRA_HOME` stay; delete that folder yourself when you no longer need the orders. If you use them, also take out: the `SUPRA_HOME` line in your shell profile, the timer that runs `supra now`, and the `boot_hook.py` and `supra now --since` entries in `~/.claude/settings.json`.
+
 ## Tests
 
     python -m pytest tests
