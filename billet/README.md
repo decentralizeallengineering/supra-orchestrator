@@ -8,10 +8,10 @@ Billet turnover for long-running Claude Code sessions. A degraded session hands 
 - The successor's `CLAUDE.md` holds a one-line origin quote from the person, the chain of command, and a boot list: its own `CLAUDE.md`, the order ledger, the tail of the predecessor's `STATE.md`, a distilled deep-dive of the predecessor's findings (`TURNOVER.md`), the last 40 lines of the predecessor's `FACTS.md` (the person's words, verbatim, dated), then its own `STATE.md` and `FACTS.md`.
 - A session runs under a fixed session id (a UUID in the launcher env) and is resumed by that id, so prompt caching works. A roll is: stop, fresh id, start. The new session rereads its orders.
 
-### The person's rules
+### Two rules
 
-- "during turnover ensure id's are used for proper context and caching"
-- "ensure enough turnover so that the rules and laws get transferred, but not enough that we still grandfather in degradation"
+- Resume a role by its fixed session id, so the context and the prompt cache are found again.
+- Hand over every law, order and proven fact, and no bad habits.
 
 The second rule is why `TURNOVER.md` is split. Laws, orders and evidenced facts carry over whole. Beliefs without evidence go under SUSPECT and must be re-verified before use. Habits judged as degradation go under DO-NOT-CARRY and are not copied.
 
