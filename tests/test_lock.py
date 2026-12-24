@@ -15,9 +15,14 @@ N = 40
     (["state", "add", "step {} RESULT: DONE - ok"], "STATE.md", "RESULT:"),
     (["facts", "add", "fact {}"], "FACTS.md", "fact "),
     (["job", "add", "j{}", "w", "r.md", "work"], "jobs.tsv", "running"),
+    (["order", "ask", "add", "O1", "W", "{0}{0}{0}{0}", "--force"], "ops/ledger.md", "| OPEN |"),
 ])
 def test_forty_writers_keep_forty_rows(tmp_path, args, name, per_row):
     env = dict(os.environ, SUPRA_HOME=str(tmp_path), PYTHONPATH=str(ROOT))
+    if name.startswith("ops"):
+        (tmp_path / "empty.txt").write_text("")
+        for a in (["order", "new", "x"], ["order", "split", "O1", str(tmp_path / "empty.txt")]):
+            subprocess.run([sys.executable, "-m", "supra", *a], env=env, check=True)
     ps = [subprocess.Popen([sys.executable, "-m", "supra", *[a.format(i) for a in args]], env=env, stdout=subprocess.DEVNULL)
           for i in range(N)]
     assert [p.wait(timeout=60) for p in ps] == [0] * N

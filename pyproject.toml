@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "supra-orchestrator"
-version = "0.3.0"
+version = "0.4.0"
 description = "Principal-proxy-governor-worker templates and a stdlib CLI for fleets of Claude Code sessions"
 readme = "README.md"
 requires-python = ">=3.9"

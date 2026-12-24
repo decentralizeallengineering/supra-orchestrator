@@ -12,8 +12,15 @@ from supra.cli import main
 
 def test_init_copies_boot_and_brief_kit(tmp_path):
     assert main(["init", str(tmp_path / "f")]) == 0
-    for name in ("BOOT.md", "BRIEF.md", "COMMON.md", "LEDGER.md", "ASKS.md"):
+    for name in ("BOOT.md", "BRIEF.md", "COMMON.md", "LEDGER.md"):
         assert (tmp_path / "f" / name).is_file()
+
+
+def test_init_says_what_replaced_asks_md(tmp_path, capsys):
+    (tmp_path / "ASKS.md").write_text("mine")
+    assert main(["init", str(tmp_path)]) == 0
+    assert "ASKS.md is no longer used: ORDERS.md" in capsys.readouterr().out
+    assert (tmp_path / "ASKS.md").read_text() == "mine"
 
 
 def test_waiter_command_in_boot_page_ends_on_a_wake_line(tmp_path):

@@ -1,7 +1,8 @@
 """The `supra` command line. Standard library only.
 
 Files live in $SUPRA_HOME (default: the current directory):
-ORDERS.md, STATE.md, STATE-ARCHIVE.md, FACTS.md; `supra now` adds jobs.tsv, NOW.md, wake.log (see now.py).
+ORDERS.md, STATE.md, STATE-ARCHIVE.md, FACTS.md; `supra now` adds jobs.tsv, NOW.md, wake.log (see now.py);
+`supra order split` adds ops/ (see asks.py).
 """
 import argparse
 import functools
@@ -148,6 +149,12 @@ def cmd_order_state(args):
     if args.state in ("done", "blocked") and not evidence:
         print(f"supra: state {args.state} needs --evidence", file=sys.stderr)
         return 2
+    if args.state == "done":
+        from . import asks
+        left = asks.not_done(args.id)
+        if left:
+            print(f"supra: {args.id} has asks that are not DONE: {', '.join(left)}", file=sys.stderr)
+            return 2
     cells = rows[hit[0]]
     cells[4] = f"{args.state}: {evidence}" if evidence else args.state
     lines[hit[0]] = join_row(cells)
@@ -240,6 +247,8 @@ def cmd_init(args):
         else:
             shutil.copyfile(tpl, dest)
             print(f"wrote  {dest}")
+    if (target / "ASKS.md").exists():
+        print("note   ASKS.md is no longer used: ORDERS.md holds the asks. Copy open rows with `supra order new`.")
     return 0
 
 
@@ -261,6 +270,8 @@ def build_parser():
     st.add_argument("state", choices=STATES)
     st.add_argument("--evidence", help="required for done and blocked")
     st.set_defaults(fn=cmd_order_state)
+    from . import asks  # late import: asks.py uses helpers from this module
+    asks.add_order_commands(order)
 
     state = sub.add_parser("state", help="STATE.md").add_subparsers(dest="sub", required=True)
     sa = state.add_parser("add", help="append a line ending in 'RESULT: DONE|FAILED|BLOCKED - <evidence>'")
