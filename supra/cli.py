@@ -4,12 +4,19 @@ Files live in $SUPRA_HOME (default: the current directory):
 ORDERS.md, STATE.md, STATE-ARCHIVE.md, FACTS.md; `supra now` adds jobs.tsv, NOW.md, wake.log (see now.py).
 """
 import argparse
+import functools
 import os
 import re
 import shutil
 import sys
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # Windows: no lock
+    fcntl = None
 
 STATE_MAX = 150
 RESULT_RE = re.compile(r"RESULT: (DONE|FAILED|BLOCKED) - \S.*$")
@@ -23,6 +30,25 @@ DATE_FMT = "%Y-%m-%d %H:%M"
 
 def home():
     return Path(os.environ.get("SUPRA_HOME") or ".")
+
+
+@contextmanager
+def lock(directory):
+    """One writer at a time in a directory. The kernel drops the lock when its holder dies."""
+    Path(directory).mkdir(parents=True, exist_ok=True)
+    with open(Path(directory) / ".lock", "a") as fh:
+        if fcntl:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
+def locked(fn):
+    """Run a command that reads and then writes files in $SUPRA_HOME under the lock."""
+    @functools.wraps(fn)
+    def run(args):
+        with lock(home()):
+            return fn(args)
+    return run
 
 
 def now():
@@ -81,9 +107,16 @@ def read_orders(path):
 
 
 def write_lines(path, lines):
-    path.write_text("\n".join(lines) + "\n")
+    """Replace the file in one step, so a reader never sees half of it."""
+    path = path.resolve()
+    tmp = path.with_name("." + path.name + ".tmp")
+    tmp.write_text("\n".join(lines) + "\n")
+    if path.exists():
+        shutil.copymode(path, tmp)
+    os.replace(tmp, path)
 
 
+@locked
 def cmd_order_new(args):
     words = args.words
     if not words or not words.strip():
@@ -103,6 +136,7 @@ def cmd_order_new(args):
     return 0
 
 
+@locked
 def cmd_order_state(args):
     path = home() / "ORDERS.md"
     lines, rows = read_orders(path)
@@ -124,6 +158,7 @@ def cmd_order_state(args):
 
 # ---------- state, facts ----------
 
+@locked
 def cmd_state_add(args):
     line = " ".join(args.line.split())
     if not RESULT_RE.search(line):
@@ -147,6 +182,7 @@ def cmd_state_add(args):
     return 0
 
 
+@locked
 def cmd_facts_add(args):
     text = " ".join(args.text.split())
     if not text:

@@ -19,7 +19,7 @@ import tempfile
 import time
 from datetime import timedelta
 
-from .cli import DATE_FMT, home, now
+from .cli import DATE_FMT, home, locked, now
 
 JOB_COLS = ["id", "what", "agent", "state", "started", "updated", "result_file", "verdict"]
 OPEN = ("running", "blocked")
@@ -71,6 +71,7 @@ def verdict_of(path, base):
     return v
 
 
+@locked
 def job_add(args):
     jobs = home() / "jobs.tsv"
     if any(r["id"] == args.id for r in read_jobs(jobs)):
@@ -83,6 +84,7 @@ def job_add(args):
     return 0
 
 
+@locked
 def job_set(args):
     jobs = home() / "jobs.tsv"
     cur = next((r for r in read_jobs(jobs) if r["id"] == args.id), None)
