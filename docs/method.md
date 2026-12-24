@@ -1,6 +1,6 @@
 # Method: aim, flow, scale (short form)
 
-Rules for a fleet of model sessions that has to ship, written from failures. Each rule has a script that checks it.
+Rules for a fleet of model sessions that has to ship, written from failures. The last column says what to measure. No script here measures it for you.
 
 ## Aim
 | # | Rule | Proof |
