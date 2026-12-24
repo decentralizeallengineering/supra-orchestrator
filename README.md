@@ -12,6 +12,8 @@ The number in the picture: `supra order score` on a demo order split into five a
 
 ## Install
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
     pip install git+https://github.com/decentralizeallengineering/supra-orchestrator
 
 Python 3.9 or newer, no dependencies. On Ubuntu and Debian use `pipx` instead of `pip`. From a checkout: `python -m supra`.
