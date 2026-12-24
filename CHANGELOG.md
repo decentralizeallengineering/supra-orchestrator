@@ -4,6 +4,7 @@
 - A file lock: 40 sessions that write at the same moment keep 40 rows. Before, most were lost.
 - One place for asks: `supra order split|ask|score|intake` replaces `opsledger`. The `opsledger` command still works and says what replaced it; it goes in the next release.
 - `ASKS.md` is no longer a template: `ORDERS.md` holds the asks. `supra init` never touches a file you already have.
+- `supra audit` in a folder without `ORDERS.md` is an error with exit status 3. Before, it said "audit clean". A clean audit names the ledger and counts its orders.
 - `supra order state <id> done` is refused while a split order has asks that are not DONE.
 
 ## 0.3.0

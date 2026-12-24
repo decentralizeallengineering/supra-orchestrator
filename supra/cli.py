@@ -20,6 +20,7 @@ except ImportError:  # Windows: no lock
     fcntl = None
 
 STATE_MAX = 150
+NO_LEDGER = 3  # exit code; 1 = the audit found something, 2 = refused
 RESULT_RE = re.compile(r"RESULT: (DONE|FAILED|BLOCKED) - \S.*$")
 STATES = ("open", "done", "blocked")
 ORDERS_HEADER = (
@@ -107,6 +108,20 @@ def read_orders(path):
     return lines, rows
 
 
+def no_ledger():
+    """Say that this folder holds no orders; its own exit code, so nobody takes it for a clean audit."""
+    print(f"supra: no ledger: {home().resolve() / 'ORDERS.md'} is not there. Set SUPRA_HOME to the folder that holds it, "
+          "or run `supra init`.", file=sys.stderr)
+    return NO_LEDGER
+
+
+def needs_ledger(fn):
+    @functools.wraps(fn)
+    def run(args):
+        return fn(args) if (home() / "ORDERS.md").is_file() else no_ledger()
+    return run
+
+
 def write_lines(path, lines):
     """Replace the file in one step, so a reader never sees half of it."""
     path = path.resolve()
@@ -127,6 +142,7 @@ def cmd_order_new(args):
     lines, rows = read_orders(path)
     if not lines:
         lines = ["# Orders ledger", "", *ORDERS_HEADER.splitlines()]
+        print(f"supra: new ledger {path.resolve()}", file=sys.stderr)
     top = max((int(re.sub(r"\D", "", r[0])) for r in rows.values()), default=0)
     oid = f"O{top + 1}"
     quoted = '"' + " ".join(words.split()) + '"'
@@ -137,6 +153,7 @@ def cmd_order_new(args):
     return 0
 
 
+@needs_ledger
 @locked
 def cmd_order_state(args):
     path = home() / "ORDERS.md"
@@ -227,12 +244,14 @@ def audit(path, hours, at):
     return found
 
 
+@needs_ledger
 def cmd_audit(args):
-    found = audit(home() / "ORDERS.md", args.hours, now())
+    path = home() / "ORDERS.md"
+    found = audit(path, args.hours, now())
     for item in found:
         print(item)
     if not found:
-        print("audit clean")
+        print(f"audit clean: {len(read_orders(path)[1])} order(s) in {path.resolve()}")
     return 1 if found else 0
 
 

@@ -15,7 +15,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
-from .cli import home, lock, read_orders
+from .cli import home, lock, needs_ledger, read_orders
 
 STATUSES = ("DONE", "BUILT", "PARTIAL", "OPEN", "BLOCKED")
 WEIGHTS = {"DONE": 1.0, "BUILT": 0.6, "PARTIAL": 0.4, "OPEN": 0.0}  # BLOCKED is excluded from "in hand"
@@ -536,7 +536,7 @@ def as_supra(fn):
             print(f"supra: {exc}", file=sys.stderr)
             return 2
         return 0
-    return run
+    return run if fn is cmd_intake else needs_ledger(run)
 
 
 def cmd_split(args):

@@ -86,3 +86,21 @@ def test_audit_lists_stale_open_and_done_without_evidence(ws, capsys, monkeypatc
     out = capsys.readouterr().out
     assert "O1: open for 51.0 h" in out and "O2: open for 51.0 h" in out
     assert "O4" not in out
+
+
+@pytest.mark.parametrize("argv", [["audit"], ["order", "score"], ["order", "ask", "list"], ["order", "split", "O1", "x.txt"],
+                                  ["order", "state", "O1", "open"]])
+def test_no_ledger_is_an_error_and_not_a_clean_audit(ws, capsys, argv):
+    assert main(argv) == 3
+    out = capsys.readouterr()
+    assert out.out == "" and f"no ledger: {ws.resolve() / 'ORDERS.md'} is not there" in out.err and "SUPRA_HOME" in out.err
+    assert list(ws.iterdir()) == []  # nothing is made in a wrong folder
+
+
+def test_a_new_ledger_and_a_clean_audit_name_their_folder(ws, capsys):
+    main(["order", "new", "first"])
+    assert f"new ledger {ws.resolve() / 'ORDERS.md'}" in capsys.readouterr().err
+    main(["order", "new", "second"])
+    assert "new ledger" not in capsys.readouterr().err
+    assert main(["audit"]) == 0
+    assert capsys.readouterr().out == f"audit clean: 2 order(s) in {ws.resolve() / 'ORDERS.md'}\n"

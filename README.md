@@ -14,7 +14,7 @@ The number in the picture: `supra order score` on a demo order split into five a
 
     pip install git+https://github.com/decentralizeallengineering/supra-orchestrator
 
-Python 3.9 or newer, no dependencies. From a checkout: `python -m supra`.
+Python 3.9 or newer, no dependencies. On Ubuntu and Debian use `pipx` instead of `pip`. From a checkout: `python -m supra`.
 
 ## Example
 
@@ -24,7 +24,7 @@ Python 3.9 or newer, no dependencies. From a checkout: `python -m supra`.
     supra order state O1 done --evidence "clean-machine install ran, window shows 2.0"
     supra audit
 
-The third line is refused with `supra: state done needs --evidence`. The last prints `audit clean`.
+The third line is refused with `supra: state done needs --evidence`. The last prints `audit clean: 1 order(s) in` and the path of the ledger.
 
 ## Commands
 
@@ -36,12 +36,12 @@ The third line is refused with `supra: state done needs --evidence`. The last pr
 - `supra order intake <file>` keeps a message word for word, with its time, in `ops/log.md`.
 - `supra state add "<line>"` appends to `STATE.md`. The line must end with `RESULT: DONE|FAILED|BLOCKED - <evidence>`. Past 150 lines (`$SUPRA_STATE_MAX`) the oldest entries move to `STATE-ARCHIVE.md`.
 - `supra facts add "<text>"` appends a dated line to `FACTS.md`.
-- `supra audit [--hours N]` lists orders open longer than N hours (default 24) and DONE rows without evidence. Exit status 1 if it finds any.
+- `supra audit [--hours N]` lists orders open longer than N hours (default 24) and DONE rows without evidence. Exit status 1 if it finds any, 3 if the folder holds no `ORDERS.md`.
 - `supra job add <id> <agent> <result-file> <what...>` and `supra job set <id> <state> [verdict...]` keep the open jobs.
 - `supra now` writes `NOW.md`: open jobs, the last `VERDICT:` line of each result file, and recent changes. Run it from a timer.
 - `supra wake <source> <text...>` appends to `wake.log`, which a waiting session can watch.
 
-All files live in `$SUPRA_HOME` (default: the current directory).
+All files live in `$SUPRA_HOME` (default: the current directory). Set it in your shell profile, so that every terminal finds the same ledger.
 
 ## Limits
 
