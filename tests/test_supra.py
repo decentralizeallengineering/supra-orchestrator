@@ -89,6 +89,7 @@ def test_audit_lists_stale_open_and_done_without_evidence(ws, capsys, monkeypatc
 
 
 @pytest.mark.parametrize("argv", [["audit"], ["order", "score"], ["order", "ask", "list"], ["order", "split", "O1", "x.txt"],
+                                  ["now"], ["now", "--stdout"], ["now", "--since", "seen.json"],
                                   ["order", "state", "O1", "open"]])
 def test_no_ledger_is_an_error_and_not_a_clean_audit(ws, capsys, argv):
     assert main(argv) == 3

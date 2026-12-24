@@ -19,7 +19,7 @@ import tempfile
 import time
 from datetime import timedelta
 
-from .cli import DATE_FMT, home, locked, now
+from .cli import DATE_FMT, home, locked, no_ledger, now
 
 JOB_COLS = ["id", "what", "agent", "state", "started", "updated", "result_file", "verdict"]
 OPEN = ("running", "blocked")
@@ -191,6 +191,8 @@ def fmt_change(row):
 
 def cmd_now(args):
     base = home()
+    if not any((base / n).exists() for n in ("ORDERS.md", "jobs.tsv", "now.d")):  # a page of nothing would look like "all quiet"
+        return no_ledger()
     if args.since:
         return since(base, args.since)
     body, facts, errors = build(base)
